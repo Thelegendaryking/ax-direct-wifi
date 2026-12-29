@@ -5,6 +5,7 @@
     <AssemblyName>ErisimNoktasi</AssemblyName>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
     <ApplicationManifest>src\app.manifest</ApplicationManifest>
     <ApplicationIcon>src\uygulama.ico</ApplicationIcon>
     <LangVersion>latest</LangVersion>
