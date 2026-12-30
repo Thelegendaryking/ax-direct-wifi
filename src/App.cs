@@ -554,14 +554,15 @@ class Uygulama
         B<CheckBox>("chkOto").Click += (o, e) => { Formdan(); Kaydet(); };
         B<Button>("btnRapor").Click += async (o, e) => await Is("Rapor hazırlanıyor...", Rapor, false);
 
-        foreach (var cift in new[] { "mGenel:sGenel", "mCihaz:sCihaz", "mKart:sKart", "mKayit:sKayit" })
+        foreach (var cift in new[] { "mGenel:sGenel", "mCihaz:sCihaz", "mKart:sKart", "mAygit:sAygit", "mKayit:sKayit" })
         {
             var p = cift.Split(':'); string hedef = p[1];
             B<RadioButton>(p[0]).Checked += (o, e) =>
             {
-                foreach (var s in new[] { "sGenel", "sCihaz", "sKart", "sKayit" }) B<FrameworkElement>(s).Visibility = s == hedef ? Visibility.Visible : Visibility.Collapsed;
+                foreach (var s in new[] { "sGenel", "sCihaz", "sKart", "sAygit", "sKayit" }) B<FrameworkElement>(s).Visibility = s == hedef ? Visibility.Visible : Visibility.Collapsed;
 #if !DEMO
                 if (hedef == "sKart") KartOku();
+                if (hedef == "sAygit") AygitOku();
 #endif
             };
         }
@@ -586,6 +587,7 @@ class Uygulama
         B<Button>("btnUygula").Click += async (o, e) => await KartYaz(false);
         B<Button>("btnSifirla").Click += async (o, e) => await KartYaz(true);
         B<Button>("btnOku").Click += (o, e) => KartOku();
+        B<Button>("btnSurucu").Click += async (o, e) => await SurucuBak();
         B<TextBox>("txtAra").TextChanged += (o, e) => KartSuz();
         B<Button>("btnKur").Click += async (o, e) => await Is("Sanal kart kuruluyor...", () =>
         {
@@ -661,6 +663,8 @@ class Uygulama
         Goster(d);
         Yaz("Ağ açıldı (bant: 5 GHz)");
         string s = Environment.GetEnvironmentVariable("NOKTA_SAYFA") ?? "mGenel";
+        if (s == "mKart") SurucuBak().ContinueWith(t => { });
+        if (s == "mAygit") AygitOku();
         B<RadioButton>(s).IsChecked = true;
         if (s == "mKart")
         {
@@ -1092,6 +1096,67 @@ class Uygulama
     }
 
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int a, ref int v, int n);
+    async void AygitOku()
+    {
+        var p = B<StackPanel>("pnlAygit");
+        if (p.Children.Count == 0) p.Children.Add(new TextBlock { Text = "Okunuyor..." });
+        try
+        {
+            Aygit.Bilgi x = null;
+            await Task.Run(() => x = Aygit.Oku());
+            Aygit.Ciz(p, x, AygitDegistir);
+        }
+        catch (Exception ex) { p.Children.Clear(); p.Children.Add(new TextBlock { Text = "Okunamadı: " + ex.Message, TextWrapping = TextWrapping.Wrap }); }
+    }
+
+    async void AygitDegistir(string komut)
+    {
+        if (!mesgul)
+            await Is("Uygulanıyor...", () =>
+            {
+                if (Nokta.Acik()) { Nokta.Yaz("Önce ağı kapat."); return; }
+                Sistem.Ps(komut);
+                Nokta.Yaz("Tamam.");
+            }, false);
+        await Task.Delay(1500);
+        AygitOku();
+    }
+
+    async Task SurucuBak()
+    {
+        var btn = B<Button>("btnSurucu"); var lbl = B<TextBlock>("lblSurucu"); var pnl = B<WrapPanel>("pnlLink");
+        btn.IsEnabled = false; pnl.Children.Clear();
+        lbl.Visibility = Visibility.Visible; lbl.Text = "Bakılıyor...";
+        try
+        {
+            Surucu.Sonuc r = null;
+#if DEMO
+            await Task.Run(() => r = Surucu.Denetle("Intel(R) Wi-Fi 6 AX200 160MHz", "PCI\\VEN_8086&DEV_2723", "23.60.1.2", "Acer"));
+#else
+            var kart = Sistem.WifiKarti();
+            if (kart == null) { lbl.Text = "Wi-Fi kartı bulunamadı."; return; }
+            string ad = kart.Name, aciklama = kart.Description;
+            await Task.Run(() =>
+            {
+                var p = Sistem.Ps("$a=Get-NetAdapter -Name " + Sistem.Tirnak(ad) + "; $a.PnPDeviceID; $a.DriverVersion; (Get-CimInstance Win32_ComputerSystem).Manufacturer")
+                    .Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim()).ToArray();
+                r = Surucu.Denetle(aciklama, p.Length > 0 ? p[0] : "", p.Length > 1 ? p[1] : "", p.Length > 2 ? p[2] : "");
+            });
+#endif
+            lbl.Text = r.Metin;
+            foreach (var l in r.Linkler)
+            {
+                string adres = l.Value;
+                var d = new Button { Content = l.Key, Margin = new Thickness(0, 8, 8, 0), Padding = new Thickness(10, 6, 10, 6), ToolTip = adres };
+                // Program yonetici olarak calisiyor; explorer uzerinden acinca tarayici normal yetkiyle acilir
+                d.Click += (o, e) => { try { System.Diagnostics.Process.Start("explorer.exe", "\"" + adres + "\""); } catch (Exception ex) { Yaz("Link açılamadı: " + ex.Message); } };
+                pnl.Children.Add(d);
+            }
+        }
+        catch (Exception ex) { lbl.Text = "Sürücü kontrol edilemedi: " + ex.Message; }
+        finally { btn.IsEnabled = true; }
+    }
+
     void KoyuBaslik()
     {
         try { var h = new WindowInteropHelper(w).Handle; int evet = 1; if (DwmSetWindowAttribute(h, 20, ref evet, 4) != 0) DwmSetWindowAttribute(h, 19, ref evet, 4); } catch { }

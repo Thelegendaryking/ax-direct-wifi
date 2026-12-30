@@ -280,6 +280,7 @@
           <RadioButton x:Name="mGenel" Style="{StaticResource Menu}" GroupName="m" Content="Yayın" IsChecked="True"/>
           <RadioButton x:Name="mCihaz" Style="{StaticResource Menu}" GroupName="m" Content="Cihazlar"/>
           <RadioButton x:Name="mKart" Style="{StaticResource Menu}" GroupName="m" Content="Kart ayarları"/>
+          <RadioButton x:Name="mAygit" Style="{StaticResource Menu}" GroupName="m" Content="Aygıt"/>
           <RadioButton x:Name="mKayit" Style="{StaticResource Menu}" GroupName="m" Content="Kayıt"/>
         </StackPanel>
       </DockPanel>
@@ -399,6 +400,9 @@
               <StackPanel DockPanel.Dock="Top">
                 <TextBlock Style="{StaticResource Baslik}" Text="Kartın bütün ayarları" Margin="0,0,0,2"/>
                 <TextBlock x:Name="lblKart" Foreground="{StaticResource Soluk}" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                <Button x:Name="btnSurucu" Content="Sürücüyü kontrol et" HorizontalAlignment="Left" Padding="10,7" Background="#343D78" Foreground="#EEF0FF"/>
+                <TextBlock x:Name="lblSurucu" TextWrapping="Wrap" Margin="0,6,0,0" Visibility="Collapsed"/>
+                <WrapPanel x:Name="pnlLink"/>
                 <TextBlock Text="Ayar ara" Foreground="{StaticResource Soluk}" Margin="0,4,0,4"/>
                 <TextBox x:Name="txtAra" Margin="0,0,0,8"/>
               </StackPanel>
@@ -455,6 +459,12 @@
             </Border>
           </StackPanel>
         </Grid>
+
+        <Border x:Name="sAygit" Style="{StaticResource KartStil}" Visibility="Collapsed">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="pnlAygit" Margin="0,0,8,0"/>
+          </ScrollViewer>
+        </Border>
 
         <!-- KAYIT -->
         <Border x:Name="sKayit" Style="{StaticResource KartStil}" Visibility="Collapsed">

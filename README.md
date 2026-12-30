@@ -24,6 +24,10 @@
 - Anlık aktarım hızı
 - Wi-Fi kartının gelişmiş ayarlarını karttan okuma, Türkçe gösterme ve değiştirme
 - Tanılama raporu
+- Sürücü sürümü kontrolü ve indirme bağlantıları (v2)
+- Aygıt sayfası: kart bilgisi, ağ bileşenlerini ve güç yönetimini aç/kapat (v2)
+
+Sürümler arası değişiklikler: [Gelişim günlüğü](CHANGELOG.md)
 
 | Cihazlar | Kart ayarları |
 |---|---|
@@ -55,6 +59,8 @@ Programın yanında oluşur.
 | `takma` | Cihazlara verdiğin isimler | MAC adresine göre |
 
 ## Tanınan kart ayarları
+Intel dışında Realtek, MediaTek, Qualcomm/Atheros ve Broadcom sürücülerinde yaygın olan adlar da (v2) tanınır. Aşağıdaki tablo ilk sürümdeki listedir; tamamı `src/Ozellikler.cs` içindedir.
+
 Program kartta ne varsa listeler; aşağıdakilerin Türkçe adı ve açıklaması vardır. Listede olmayanlar sürücüdeki adıyla görünür.
 
 <details>
@@ -166,6 +172,8 @@ Program kartta ne varsa listeler; aşağıdakilerin Türkçe adı ve açıklamas
 | `src/App.cs` | Ağ açma, cihazlar, arayüz mantığı |
 | `src/Ui.xaml` | Arayüz tasarımı |
 | `src/Ozellikler.cs` | Kart ayarlarının Türkçe karşılıkları |
+| `src/Surucu.cs` | Sürücü sürümü kontrolü |
+| `src/Aygit.cs` | Aygıt sayfası |
 | `src/Qr.cs` | QR kod üretici |
 
 ## Bilinen sınırlar

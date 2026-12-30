@@ -37,7 +37,15 @@ public static class Ozellik
     public static readonly string[] Gruplar = { "Kablosuz bağlantı", "Güç tasarrufu", "Uykudan uyandırma", "Performans ve işlemci yükü", "Diğer" };
     class Bilgi { public int Grup; public string Ad, Aciklama; }
     static readonly Dictionary<string, Bilgi> tablo = new Dictionary<string, Bilgi>(StringComparer.OrdinalIgnoreCase);
-    static void E(string en, int grup, string ad, string aciklama) { tablo[en] = new Bilgi { Grup = grup, Ad = ad, Aciklama = aciklama }; }
+    // Adlar buyuk/kucuk harf, bosluk ve noktalama farkina bakilmadan eslesir
+    static string K(string s) { return Regex.Replace((s ?? "").ToLowerInvariant(), "[^a-z0-9&+]", ""); }
+    static void E(string en, int grup, string ad, string aciklama) { tablo[K(en)] = new Bilgi { Grup = grup, Ad = ad, Aciklama = aciklama }; }
+    // Diger markalar: es anlamli adlar ';' ile; yukarida elle yazilmis aciklamalarin ustune yazmaz
+    static void T(string adlar, int grup, string ad, string aciklama)
+    {
+        foreach (var a in adlar.Split(';'))
+            if (!tablo.ContainsKey(K(a))) E(a, grup, ad, aciklama);
+    }
 
     static Ozellik()
     {
@@ -103,6 +111,80 @@ public static class Ozellik
 
         E("Jumbo Packet", 4, "Büyük paket (Jumbo)", "Normalden büyük paket boyu. Karşı taraf desteklemiyorsa sorun çıkarır.");
         E("Locally Administered Address", 4, "Elle MAC adresi", "Kartın MAC adresini değiştirir. Boş bırakırsan kendi adresi kullanılır.");
+
+        Markalar();
+    }
+
+    static void Markalar()
+    {
+        T("Wireless Mode Selection;802.11d;Network Type;PHY Mode", 0, "Wi-Fi modu / standardı", "Kartın hangi Wi-Fi standardıyla çalışacağı. Emin değilsen en kapsamlı olanda bırak.");
+        T("802.11n Mode;802.11n;HT Mode", 0, "802.11n (Wi-Fi 4) modu", "Wi-Fi 4 hızlarını açar ya da kapatır.");
+        T("802.11ac Mode;802.11ac;VHT Mode", 0, "802.11ac (Wi-Fi 5) modu", "Wi-Fi 5 hızlarını açar ya da kapatır.");
+        T("802.11ax Mode;802.11ax;HE Mode;Wi-Fi 6 Mode", 0, "802.11ax (Wi-Fi 6) modu", "Wi-Fi 6 hızlarını açar ya da kapatır.");
+        T("802.11be Mode;EHT Mode;Wi-Fi 7 Mode", 0, "802.11be (Wi-Fi 7) modu", "Wi-Fi 7 hızlarını açar ya da kapatır.");
+        T("802.11ac 2.4G;VHT 2.4G Mode;VHT 2.4G;Turbo QAM;256QAM;256 QAM in 2.4GHz", 0, "2.4 GHz'de 256-QAM", "2.4 GHz'de daha yüksek hız; karşı taraf da desteklemeli.");
+        T("802.11h;11h Support;802.11h+d", 0, "802.11h (radar kurallarına uyum)", "5 GHz'de radar ve güç kurallarına uyum.");
+        T("802.11w;802.11w (Protected Management Frames);Management Frame Protection;PMF;MFP", 0, "Yönetim paketi koruması (PMF)", "Sahte bağlantı kesme saldırılarına karşı korur.");
+        T("802.11r;Fast Roaming;802.11r Fast Transition", 0, "Hızlı erişim noktası geçişi (802.11r)", "Aynı ağın vericileri arasında daha hızlı geçiş.");
+        T("802.11k;Radio Resource Measurement", 0, "Komşu erişim noktası raporu (802.11k)", "Geçiş yapılacak uygun vericiyi bulmaya yardım eder.");
+        T("802.11v;BSS Transition", 0, "Ağ yönlendirmeli geçiş (802.11v)", "Ağın, kartı daha uygun vericiye yönlendirmesine izin verir.");
+        T("Preamble Mode;Preamble Type;Preamble;11b Preamble;802.11b Preamble", 0, "Başlangıç sinyali (preamble)", "Kısa biraz daha hızlı, uzun eski cihazlarla daha uyumlu.");
+        T("Short GI;Short Guard Interval;Guard Interval;Short GI Support", 0, "Kısa koruma aralığı", "Açıkken hız biraz artar; çok yansımalı ortamda kararsızlaşabilir.");
+        T("Frame Bursting;Packet Burst;Tx Burst;TxBurst", 3, "Paketleri art arda gönder", "Gönderim verimini artırabilir.");
+        T("AMPDU;A-MPDU;Tx AMPDU;Rx AMPDU;AMPDU Aggregation", 3, "Paket birleştirme (A-MPDU)", "Paketleri birleştirerek hızı artırır. Genelde açık kalmalı.");
+        T("AMSDU;A-MSDU;Tx AMSDU;Rx AMSDU;AMSDU in AMPDU", 3, "Çerçeve birleştirme (A-MSDU)", "Küçük veriyi birleştirerek verimi artırır.");
+        T("STBC;Space Time Block Coding;VHT STBC;HT STBC", 0, "Uzay-zaman kodlama (STBC)", "Zayıf sinyalde bağlantıyı daha sağlam yapar.");
+        T("LDPC;VHT LDPC;HT LDPC;LDPC Coding", 0, "Hata düzeltme (LDPC)", "Sinyal kötüyken hataları daha iyi düzeltir.");
+        T("Explicit Beamforming;Implicit Beamforming;TxBF;Transmit Beamforming;Beamformee;SU Beamformee;MU Beamformee", 0, "Sinyal yönlendirme (beamforming)", "Sinyali karşı cihaza doğru güçlendirir; iki taraf da desteklemeli.");
+        T("OFDMA;Uplink OFDMA;Downlink OFDMA;HE OFDMA", 0, "Kanalı paylaşma (OFDMA)", "Wi-Fi 6'da birden çok cihazın kanalı aynı anda bölüşmesi.");
+        T("BSS Coloring;BSS Color", 0, "Komşu ağ ayırma (BSS Color)", "Kalabalık ortamda komşu ağların etkisini azaltır.");
+        T("Target Wake Time;TWT;TWT Support", 1, "Planlı uyanma (TWT)", "Wi-Fi 6'da pil tasarrufu için uyanma zamanlaması.");
+        T("160MHz;160 MHz Support;VHT160;Bandwidth 160MHz;Enable 160MHz", 0, "160 MHz kanal", "En geniş kanal; karşı taraf da desteklemeli.");
+        T("40MHz Intolerant;20/40 MHz Coexistence;Coexistence;HT Coexistence", 0, "20/40 MHz birlikte yaşama", "2.4 GHz'de komşu ağları rahatsız etmemek için geniş kanaldan vazgeçebilir.");
+        T("Channel Width;Bandwidth Capability;BW Cap;Channel Bandwidth;2.4G Bandwidth;5G Bandwidth;HT Bandwidth", 0, "Kanal genişliği", "Geniş kanal daha hızlı, dar kanal kalabalık ortamda daha kararlı.");
+        T("Ad Hoc Channel 802.11b/g;Ad Hoc 11b/g Channel;IBSS Channel;Ad Hoc Channel;AdHoc Channel Number", 0, "Ad hoc kanalı", "Yalnızca cihazdan cihaza (ad hoc) ağlarda kullanılır.");
+        T("Ad Hoc Channel 802.11a;Ad Hoc 11a Channel", 0, "Ad hoc 5 GHz kanalı", "Yalnızca ad hoc ağlarda kullanılır.");
+        T("Ad Hoc QoS Mode;Ad Hoc Wireless Mode;Ad Hoc support 802.11n;Ad Hoc 11n", 0, "Ad hoc ayarı", "Yalnızca cihazdan cihaza (ad hoc) ağlarda etkilidir.");
+        T("Country;Country Region;Country Code;Country/Region;Regulatory Domain", 0, "Ülke / bölge", "Hangi kanalların ve güç sınırlarının kullanılacağını belirler. Bulunduğun ülkede bırak.");
+        T("WMM;WMM Support;Wi-Fi Multimedia;QoS;QoS Support;WMM/QoS", 0, "Ses ve video önceliği (WMM)", "Gecikmeye duyarlı trafiğe öncelik verir. Wi-Fi 4 ve üstü hız için açık olmalı.");
+        T("RTS Threshold;RTS/CTS Threshold", 0, "RTS eşiği", "Bu boyuttan büyük paketlerden önce gönderim izni istenir. Varsayılanda bırak.");
+        T("Fragmentation Threshold;Fragment Threshold", 0, "Parçalama eşiği", "Büyük paketlerin bölüneceği boyut. Varsayılanda bırak.");
+        T("Protection Mode;CTS Protection;11g Protection;802.11g Protection;g Protection", 0, "Eski cihaz koruması", "Eski 802.11b/g cihazlarla çakışmayı önler.");
+        T("Antenna Diversity;Antenna Configuration;Antenna Selection;Diversity;Tx Antenna;Rx Antenna", 0, "Anten seçimi", "Hangi antenin kullanılacağı. Otomatikte bırak.");
+        T("Spatial Streams;Number of Spatial Streams;MIMO Mode;Tx Stream;Rx Stream;Chain Mask;Tx Chainmask;Rx Chainmask", 0, "Anten akışı sayısı (MIMO)", "Aynı anda kaç anten akışının kullanılacağı.");
+        T("Radio On/Off;Radio Enable;Radio", 0, "Radyo", "Kablosuz vericiyi açar ya da kapatır.");
+        T("Bluetooth Collaboration;BT Coexistence;Bluetooth Coexistence;BT Coex;Bluetooth AMP", 0, "Bluetooth ile uyum", "Wi-Fi ve Bluetooth'un birbirini bozmadan çalışmasını ayarlar.");
+        T("Band Preference;Band Priority;Select Band;VHT Band Preference", 0, "Tercih edilen bant", "Kart mümkünse hangi banda bağlansın.");
+        T("Enabled Bands;Band;Band Selection;Bands", 0, "Kullanılan bantlar", "Kartın hangi bantları kullanacağı.");
+        T("Roaming;Roam Trigger;Roaming Decision;Roaming Threshold;Roaming Preference;AP Roaming", 0, "Erişim noktası değiştirme eşiği", "Sinyal ne kadar zayıflayınca başka verici aranacağı.");
+        T("Scan Valid Interval;Background Scan;Background Scanning;BG Scan;Scan When Associated;WLAN Scan", 0, "Arka planda ağ tarama", "Bağlıyken başka ağ araması. Azaltmak gecikme sıçramalarını düşürebilir.");
+        T("Multimedia/Gaming Environment;Gaming Mode;Low Latency Mode;Wireless Gaming Mode", 0, "Oyun / düşük gecikme modu", "Gecikmeyi azaltmaya çalışır; pil tüketimi artabilir.");
+        T("Interference Mitigation;Adaptivity;Adaptivity Support;EDCCA;ED Threshold", 0, "Parazite uyum", "Ortam kalabalıkken gönderimi parazite göre ayarlar.");
+        T("WZC IBSS Channel;Data Rate;Tx Rate;Transmission Rate;Multicast Rate", 0, "Gönderim hızı", "Belirli bir hıza sabitler. Otomatikte bırak.");
+        T("Power Output;Tx Power;TX Power Level;Output Power;Power Level", 0, "Yayın gücü", "Sinyalin gücü ve menzili.");
+        T("Power Save;Power Save Mode;PS Mode;802.11 Power Save;Fast PS Mode;Power Management;Leisure Power Save", 1, "Güç tasarrufu", "Açıkken pil korunur, gecikme ve hız dalgalanabilir.");
+        T("Smart PS;Inactive Power Save;IPS;Deep PS;Deep Sleep;Deep Sleep Mode", 1, "Boştayken derin tasarruf", "Kullanılmadığında kartı daha derin uyutur.");
+        T("Selective Suspend;USB Selective Suspend;Enable Selective Suspend;SSIdleTimeout;Selective Suspend Idle Timeout", 1, "USB kartı askıya alma", "Boşta kalan USB kartı askıya alır. Kopma yaşıyorsan kapat.");
+        T("Green Ethernet;Green AP;Green Tx;Energy Efficient Ethernet;EEE", 1, "Enerji tasarrufu (yeşil mod)", "Güç tüketimini azaltır.");
+        T("ASPM;PCIe ASPM;L1 Substates;PCI Express Link Power Management", 1, "PCIe güç tasarrufu", "Kart ile anakart arasındaki bağlantıda tasarruf. Kopma varsa kapat.");
+        T("Minimum Power Consumption;Auto Disable Gigabit;Reduce Speed On Power Down;WOL Speed", 1, "Düşük güçte hız azaltma", "Güç tasarrufu için bağlantı hızını düşürür.");
+        T("WoWLAN;Wake on WLAN;Wake-Up Capabilities;Wake Up Capabilities;WOL;Wake on LAN;Wake From Shutdown;S5 Wake On LAN;Shutdown Wake-On-Lan", 2, "Ağdan uyandırma", "Ağ üzerinden bilgisayarın uyandırılmasına izin verir.");
+        T("Wake on Disconnect;Wake on link disconnect;Wake on Link Change;Wake on Link Settings", 2, "Bağlantı değişince uyandır", "Ağ bağlantısı kopunca ya da gelince bilgisayarı uyandırır.");
+        T("Wake on GTK Error;Wake on 4-Way Handshake;Wake on EAP Identity Request", 2, "Güvenlik olayında uyandır", "Anahtar yenileme ya da kimlik isteği gelince uyandırır.");
+        T("Wake on Ping;Wake on Unicast;Wake On Directed Packet", 2, "Bu PC'ye gelen paketle uyandır", "Gereksiz uyanmalara yol açabilir.");
+        T("NLO;Network List Offload;WoWLAN NLO", 2, "Uykuda bilinen ağları ara", "Uyurken kayıtlı ağlar kart tarafından aranır.");
+        T("Interrupt Moderation;Interrupt Moderation Rate;Interrupt Throttling", 3, "Kesme azaltma", "İşlemci yükünü azaltır; kapatmak gecikmeyi azaltabilir.");
+        T("Receive Buffers;Rx Buffers;Num Rx Buffers;Number of Receive Buffers", 3, "Alma tamponu sayısı", "Yoğun trafikte paket kaybını azaltır, biraz bellek kullanır.");
+        T("Transmit Buffers;Tx Buffers;Num Tx Buffers;Transmit Descriptors;Number of Transmit Buffers", 3, "Gönderme tamponu sayısı", "Gönderim için ayrılan tampon sayısı.");
+        T("Flow Control", 3, "Akış denetimi", "Alıcı yetişemeyince göndericiyi yavaşlatır.");
+        T("Priority & VLAN;Packet Priority & VLAN;Priority and VLAN;VLAN ID;VLAN", 3, "Öncelik ve VLAN", "Ağ öncelik ve sanal ağ etiketleri. Bilmiyorsan dokunma.");
+        T("Speed & Duplex;Link Speed", 3, "Hız ve çift yön", "Kablolu bağlantı hızı. Otomatikte bırak.");
+        T("TCP/UDP Checksum Offload;Checksum Offload;Rx Checksum Offload;Tx Checksum Offload", 3, "Sağlama toplamını kart hesaplasın", "İşlemci yükünü azaltır.");
+        T("Large Send Offload;LSO;Large Receive Offload;LRO;Recv Segment Coalescing", 3, "Büyük veriyi kart bölsün/birleştirsin", "İşlemci yükünü azaltır.");
+        T("RSS Base Processor Number;Maximum RSS Processors;Preferred NUMA node;RSS load balancing profile;Number of RSS Queues", 3, "İşlemci dağıtımı (RSS)", "Ağ işinin çekirdeklere paylaştırılması.");
+        T("Network Address;MAC Address", 4, "Elle verilen MAC adresi", "Kartın ağda görünen adresini değiştirir. Boş bırakırsan asıl adres kullanılır.");
+        T("WPS;WPS Mode", 4, "Kolay kurulum (WPS)", "Düğme ya da PIN ile bağlanma.");
+        T("Network Direct;RDMA", 3, "Doğrudan bellek erişimi (RDMA)", "Sunucu özelliği; evde fark yaratmaz.");
     }
 
     static readonly string[,] standart = {
@@ -136,9 +218,9 @@ public static class Ozellik
     static Bilgi Bul(HamAyar h)
     {
         Bilgi b;
-        if (tablo.TryGetValue((h.Ad ?? "").Trim(), out b)) return b;
+        if (tablo.TryGetValue(K(h.Ad), out b)) return b;
         for (int i = 0; i < standart.GetLength(0); i++)
-            if (string.Equals(h.Anahtar, standart[i, 0], StringComparison.OrdinalIgnoreCase) && tablo.TryGetValue(standart[i, 1], out b)) return b;
+            if (string.Equals(h.Anahtar, standart[i, 0], StringComparison.OrdinalIgnoreCase) && tablo.TryGetValue(K(standart[i, 1]), out b)) return b;
         // Tanimadigimiz ayar: adini oldugu gibi goster, adindan grubunu tahmin et
         string n = (h.Ad ?? "") + " " + (h.Anahtar ?? "");
         int grup = Regex.IsMatch(n, "wake|wow", RegexOptions.IgnoreCase) ? 2
@@ -163,7 +245,7 @@ public static class Ozellik
             {"Medium-Low", "Orta-düşük"}, {"Medium-High", "Orta-yüksek"}, {"Lowest", "En düşük"}, {"Highest", "En yüksek"}, {"Medium", "Orta"},
             {"Auto SMPS", "Otomatik SMPS"}, {"Dynamic SMPS", "Dinamik SMPS"}, {"Static SMPS", "Sabit SMPS"}, {"No SMPS", "SMPS kapalı"},
             {"On Good RSSI", "Sinyal iyiyken"}, {"Always", "Her zaman"}, {"Never", "Asla"},
-            {"Dual Band", "Çift bant"}, {"(\\d+) ?MHz Only", "Sadece $1 MHz"}, {"Enabled", "Açık"}, {"Disabled", "Kapalı"}, {"Auto", "Otomatik"},
+            {"Dual Band", "Çift bant"}, {"Long and Short", "Uzun ve kısa"}, {"Long Only", "Yalnız uzun"}, {"Short Only", "Yalnız kısa"}, {"Short", "Kısa"}, {"Long", "Uzun"}, {"Aggressive", "Agresif"}, {"Conservative", "Temkinli"}, {"Standard", "Standart"}, {"Low", "Düşük"}, {"High", "Yüksek"}, {"Middle", "Orta"}, {"Off", "Kapalı"}, {"On", "Açık"}, {"Yes", "Evet"}, {"No", "Hayır"}, {"Enable", "Açık"}, {"Disable", "Kapalı"}, {"Default", "Varsayılan"}, {"Not Support(ed)?", "Desteklenmiyor"}, {"(\\d+) ?MHz Only", "Sadece $1 MHz"}, {"Enabled", "Açık"}, {"Disabled", "Kapalı"}, {"Auto", "Otomatik"},
             {"Queues?", "kuyruk"} };
         for (int i = 0; i < c.GetLength(0); i++)
             s = Regex.Replace(s, "(?<![A-Za-z])" + c[i, 0] + "(?![A-Za-z])", c[i, 1], RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
