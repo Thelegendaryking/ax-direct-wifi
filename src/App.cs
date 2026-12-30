@@ -561,7 +561,7 @@ class Uygulama
             {
                 foreach (var s in new[] { "sGenel", "sCihaz", "sKart", "sAygit", "sKayit" }) B<FrameworkElement>(s).Visibility = s == hedef ? Visibility.Visible : Visibility.Collapsed;
 #if !DEMO
-                if (hedef == "sKart") KartOku();
+                if (hedef == "sKart") { KartOku(); if (B<WrapPanel>("pnlLink").Children.Count == 0) SurucuBak().ContinueWith(t => { }); }
                 if (hedef == "sAygit") AygitOku();
 #endif
             };
@@ -1122,6 +1122,22 @@ class Uygulama
         AygitOku();
     }
 
+    // Explorer sorgulu (?q=) adresleri acamiyor; gecici bir .url kisayolu ile ac
+    void LinkAc(string adres)
+    {
+        try
+        {
+            if (adres.Contains("?"))
+            {
+                var dosya = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ErisimNoktasi-link.url");
+                System.IO.File.WriteAllText(dosya, "[InternetShortcut]\r\nURL=" + adres + "\r\n");
+                adres = dosya;
+            }
+            System.Diagnostics.Process.Start("explorer.exe", "\"" + adres + "\"");
+        }
+        catch (Exception ex) { Yaz("Link açılamadı: " + ex.Message); }
+    }
+
     async Task SurucuBak()
     {
         var btn = B<Button>("btnSurucu"); var lbl = B<TextBlock>("lblSurucu"); var pnl = B<WrapPanel>("pnlLink");
@@ -1131,16 +1147,16 @@ class Uygulama
         {
             Surucu.Sonuc r = null;
 #if DEMO
-            await Task.Run(() => r = Surucu.Denetle("Intel(R) Wi-Fi 6 AX200 160MHz", "PCI\\VEN_8086&DEV_2723", "23.60.1.2", "Acer"));
+            await Task.Run(() => r = Surucu.Denetle("Intel(R) Wi-Fi 6 AX200 160MHz", "PCI\\VEN_8086&DEV_2723", "23.60.1.2"));
 #else
             var kart = Sistem.WifiKarti();
             if (kart == null) { lbl.Text = "Wi-Fi kartı bulunamadı."; return; }
             string ad = kart.Name, aciklama = kart.Description;
             await Task.Run(() =>
             {
-                var p = Sistem.Ps("$a=Get-NetAdapter -Name " + Sistem.Tirnak(ad) + "; $a.PnPDeviceID; $a.DriverVersion; (Get-CimInstance Win32_ComputerSystem).Manufacturer")
+                var p = Sistem.Ps("$a=Get-NetAdapter -Name " + Sistem.Tirnak(ad) + "; $a.PnPDeviceID; $a.DriverVersion")
                     .Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim()).ToArray();
-                r = Surucu.Denetle(aciklama, p.Length > 0 ? p[0] : "", p.Length > 1 ? p[1] : "", p.Length > 2 ? p[2] : "");
+                r = Surucu.Denetle(aciklama, p.Length > 0 ? p[0] : "", p.Length > 1 ? p[1] : "");
             });
 #endif
             lbl.Text = r.Metin;
@@ -1149,7 +1165,7 @@ class Uygulama
                 string adres = l.Value;
                 var d = new Button { Content = l.Key, Margin = new Thickness(0, 8, 8, 0), Padding = new Thickness(10, 6, 10, 6), ToolTip = adres };
                 // Program yonetici olarak calisiyor; explorer uzerinden acinca tarayici normal yetkiyle acilir
-                d.Click += (o, e) => { try { System.Diagnostics.Process.Start("explorer.exe", "\"" + adres + "\""); } catch (Exception ex) { Yaz("Link açılamadı: " + ex.Message); } };
+                d.Click += (o, e) => LinkAc(adres);
                 pnl.Children.Add(d);
             }
         }

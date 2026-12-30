@@ -40,7 +40,7 @@ static class Surucu
         protected override WebRequest GetWebRequest(Uri a) { var r = base.GetWebRequest(a); r.Timeout = 8000; return r; }
     }
 
-    public static Sonuc Denetle(string kartAdi, string donanim, string surum, string uretici)
+    public static Sonuc Denetle(string kartAdi, string donanim, string surum)
     {
         var s = new Sonuc();
         kartAdi = kartAdi ?? ""; donanim = (donanim ?? "").ToUpperInvariant(); surum = (surum ?? "").Trim();
@@ -75,21 +75,11 @@ static class Surucu
             s.Link("Intel sürücü sayfası", ax200 ? Ax200Sayfa : GenelSayfa);
             s.Link("Intel otomatik bulucu", Dsa);
         }
-        var site = UreticiSayfasi(uretici);
-        if (site != null) s.Link(uretici.Trim() + " destek", site);
         s.Link("Windows Update", "ms-settings:windowsupdate-optionalupdates");
+        // Microsoft Update Katalogu her marka icin donanim kimligiyle aranabilir
+        var k = Regex.Match(donanim, @"(VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4}|VID_[0-9A-F]{4}&PID_[0-9A-F]{4})");
+        if (k.Success) s.Link("Microsoft Update Kataloğu", "https://www.catalog.update.microsoft.com/Search.aspx?q=" + Uri.EscapeDataString(k.Value));
         return s;
     }
 
-    static string UreticiSayfasi(string u)
-    {
-        var n = (u ?? "").ToUpperInvariant();
-        if (n.Contains("ACER")) return "https://www.acer.com/support";
-        if (n.Contains("ASUS")) return "https://www.asus.com/support/";
-        if (n.Contains("LENOVO")) return "https://pcsupport.lenovo.com";
-        if (n.Contains("HEWLETT") || n == "HP") return "https://support.hp.com";
-        if (n.Contains("DELL")) return "https://www.dell.com/support";
-        if (n.Contains("MICRO-STAR") || n.Contains("MSI")) return "https://www.msi.com/support";
-        return null;
-    }
 }
