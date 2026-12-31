@@ -1,0 +1,141 @@
+Erişim Noktası|Access Point|Точка доступа|Zugangspunkt|Punto de acceso|نقطة الوصول
+Yayın|Hotspot|Раздача|Hotspot|Emisión|البث
+Cihazlar|Devices|Устройства|Geräte|Dispositivos|الأجهزة
+Kart ayarları|Adapter settings|Настройки адаптера|Adaptereinstellungen|Ajustes del adaptador|إعدادات البطاقة
+Aygıt|Device|Адаптер|Adapter|Adaptador|العتاد
+Kayıt|Log|Журнал|Protokoll|Registro|السجل
+Ağ adı|Network name|Имя сети|Netzwerkname|Nombre de red|اسم الشبكة
+Şifre (en az 8 karakter)|Password (min. 8 characters)|Пароль (мин. 8 символов)|Passwort (mind. 8 Zeichen)|Contraseña (mín. 8 caracteres)|كلمة المرور (8 أحرف على الأقل)
+Bant|Band|Диапазон|Band|Banda|النطاق
+Otomatik|Auto|Авто|Automatisch|Automático|تلقائي
+Güvenlik|Security|Защита|Sicherheit|Seguridad|الأمان
+Şifresiz|Open|Открытая|Offen|Abierta|مفتوحة
+Windows uygun bandı kendi seçer.|Windows picks the band.|Windows сам выберет диапазон.|Windows wählt das Band.|Windows elige la banda.|يختار Windows النطاق المناسب.
+Daha hızlı, menzili daha kısa.|Faster, shorter range.|Быстрее, но ближе.|Schneller, kürzere Reichweite.|Más rápido, menos alcance.|أسرع، ومداه أقصر.
+Daha uzağa gider, daha yavaş.|Longer range, slower.|Дальше, но медленнее.|Größere Reichweite, langsamer.|Más alcance, más lento.|مدى أبعد، وأبطأ.
+Şifresiz ağda bant seçilemiyor.|No band choice on open networks.|В открытой сети диапазон не выбирается.|Im offenen Netz ist kein Band wählbar.|En red abierta no se elige banda.|لا يمكن اختيار النطاق في الشبكة المفتوحة.
+WPA2 = WPA2-PSK. WPA3 için Win 11 24H2.|WPA2 = WPA2-PSK. WPA3 needs Win 11 24H2.|WPA2 = WPA2-PSK. Для WPA3 нужна Win 11 24H2.|WPA2 = WPA2-PSK. WPA3 braucht Win 11 24H2.|WPA2 = WPA2-PSK. WPA3 requiere Win 11 24H2.|يتطلب WPA3 نظام Win 11 24H2.
+Deneysel. Yakındaki herkes bağlanıp bu PC'ye ulaşabilir.|Experimental. Anyone nearby can connect and reach this PC.|Экспериментально. Любой рядом может подключиться к этому ПК.|Experimentell. Jeder in der Nähe kann diesen PC erreichen.|Experimental. Cualquiera cerca puede acceder a este PC.|تجريبي. يمكن لأي شخص قريب الوصول إلى هذا الجهاز.
+ Önce izni aç, sonra PC'yi yeniden başlat.| Enable the permission first, then restart.| Сначала включите разрешение и перезагрузите ПК.| Erst Berechtigung aktivieren, dann neu starten.| Activa el permiso y reinicia.| فعّل الإذن أولاً ثم أعد التشغيل.
+Windows'ta şifresiz iznini aç|Enable open-network permission|Разрешить открытую сеть|Offenes Netz erlauben|Permitir red abierta|السماح بالشبكة المفتوحة
+Windows iznini geri kapat|Disable that permission|Отключить разрешение|Berechtigung zurücknehmen|Desactivar el permiso|إلغاء الإذن
+Telefonun kamerasını koda tut|Point your phone camera at the code|Наведите камеру телефона на код|Handykamera auf den Code halten|Apunta la cámara al código|وجّه كاميرا الهاتف إلى الرمز
+Ağ adı ve şifre yazınca telefonun okutacağı kod burada çıkar|The QR code appears after you enter name and password|QR-код появится после ввода имени и пароля|QR-Code erscheint nach Name und Passwort|El código QR aparece al escribir nombre y clave|يظهر الرمز بعد كتابة الاسم وكلمة المرور
+Ad/şifre kod için çok uzun|Name/password too long for QR|Слишком длинно для QR|Zu lang für den QR-Code|Demasiado largo para el QR|طويل جداً للرمز
+Program açılınca ağı da aç|Start hotspot when the app opens|Включать сеть при запуске|Netz beim Programmstart öffnen|Activar red al abrir|تشغيل الشبكة عند فتح البرنامج
+Açmak için ortadaki düğmeye bas|Press the middle button to start|Нажмите кнопку в центре|Zum Starten die Mitteltaste drücken|Pulsa el botón central|اضغط الزر الأوسط للتشغيل
+Kapalı|Off|Выключено|Aus|Apagado|متوقف
+Yayında|On air|Работает|Aktiv|Activo|يعمل
+Yayında, henüz bağlanan yok|On, nobody connected yet|Работает, пока никого|Aktiv, noch niemand verbunden|Activo, nadie conectado|يعمل ولا يوجد متصلون
+Yayında, |On, |Работает, |Aktiv, |Activo, |يعمل، 
+ cihaz bağlı| device(s) connected| устр. подключено| Gerät(e) verbunden| dispositivo(s)| أجهزة متصلة
+ (yedek yöntem)| (fallback method)| (запасной способ)| (Ersatzmethode)| (método alternativo)| (طريقة بديلة)
+Hazır|Ready|Готово|Bereit|Listo|جاهز
+Bağlı cihazlar|Connected devices|Подключённые устройства|Verbundene Geräte|Dispositivos conectados|الأجهزة المتصلة
+Henüz bağlı cihaz yok|No devices yet|Пока нет устройств|Noch keine Geräte|Aún no hay dispositivos|لا توجد أجهزة بعد
+Seçili cihaza isim ver|Name selected device|Назвать устройство|Gerät benennen|Nombrar dispositivo|تسمية الجهاز
+Engelle|Block|Блокировать|Sperren|Bloquear|حظر
+Engeli kaldır|Unblock|Разблокировать|Entsperren|Desbloquear|إلغاء الحظر
+engelli|blocked|заблокирован|gesperrt|bloqueado|محظور
+Bağlı|Connected|Подключено|Verbunden|Conectado|متصل
+Engellenen cihaz Wi-Fi'ye bağlı görünür ama bu PC'ye ve bu PC üzerinden internete erişemez. Engelin işlemesi için program açık kalsın.|A blocked device stays on Wi-Fi but cannot reach this PC or go online through it. Keep the app open.|Заблокированное устройство остаётся в Wi-Fi, но не имеет доступа к ПК и интернету. Не закрывайте программу.|Gesperrte Geräte bleiben im WLAN, erreichen aber weder PC noch Internet. Programm offen lassen.|El dispositivo bloqueado sigue en el Wi-Fi pero sin acceso al PC ni a internet. Deja la app abierta.|يبقى الجهاز المحظور متصلاً دون وصول إلى هذا الجهاز أو الإنترنت. أبقِ البرنامج مفتوحاً.
+Kartın bütün ayarları|All adapter settings|Все настройки адаптера|Alle Adaptereinstellungen|Todos los ajustes|كل إعدادات البطاقة
+Sürücüyü kontrol et|Check driver|Проверить драйвер|Treiber prüfen|Comprobar controlador|فحص التعريف
+Ayar ara|Search settings|Поиск настроек|Einstellung suchen|Buscar ajuste|بحث
+Uygula|Apply|Применить|Anwenden|Aplicar|تطبيق
+Varsayılana döndür|Reset to defaults|Сбросить|Zurücksetzen|Restablecer|استعادة الافتراضي
+Yenile|Refresh|Обновить|Aktualisieren|Actualizar|تحديث
+Sanal kart|Virtual adapter|Виртуальный адаптер|Virtueller Adapter|Adaptador virtual|بطاقة افتراضية
+İnternet yokken bant seçilemiyorsa bir kere kur. İstemezsen kaldır.|If you can't pick a band offline, install once. Remove any time.|Если без интернета не выбрать диапазон, установите один раз.|Falls offline kein Band wählbar ist, einmal installieren.|Si sin internet no puedes elegir banda, instálalo una vez.|ثبّتها مرة إذا تعذر اختيار النطاق دون إنترنت.
+Kurulu değil|Not installed|Не установлен|Nicht installiert|No instalado|غير مثبتة
+Kur|Install|Установить|Installieren|Instalar|تثبيت
+Kaldır|Remove|Удалить|Entfernen|Quitar|إزالة
+Ayar değiştirmeden önce ağı kapat. Bu ayarlar normal Wi-Fi bağlantını da etkiler. Kanal numarası Windows'ta seçilemiyor.|Stop the hotspot before changing settings. They also affect normal Wi-Fi. Channel number can't be chosen.|Перед изменением выключите сеть. Настройки влияют и на обычный Wi-Fi. Канал выбрать нельзя.|Vor Änderungen Hotspot stoppen. Sie wirken auch aufs normale WLAN. Kanal nicht wählbar.|Apaga la red antes de cambiar. También afecta al Wi-Fi normal. No se elige canal.|أوقف الشبكة قبل التغيير. تؤثر على الواي فاي العادي. لا يمكن اختيار القناة.
+Kayıt dosyasını aç|Open log file|Открыть файл журнала|Protokolldatei öffnen|Abrir registro|فتح ملف السجل
+Tanılama raporu oluştur|Create diagnostic report|Создать отчёт|Diagnosebericht erstellen|Crear informe|إنشاء تقرير
+Kablosuz bağlantı|Wireless|Беспроводная связь|Drahtlos|Inalámbrico|الاتصال اللاسلكي
+Güç tasarrufu|Power saving|Энергосбережение|Energiesparen|Ahorro de energía|توفير الطاقة
+Uykudan uyandırma|Wake from sleep|Пробуждение|Aufwecken|Activación|الإيقاظ
+Performans ve işlemci yükü|Performance and CPU load|Производительность|Leistung und CPU-Last|Rendimiento y CPU|الأداء والمعالج
+Diğer|Other|Прочее|Sonstiges|Otros|أخرى
+Wi-Fi kartı bulunamadı.|No Wi-Fi adapter found.|Wi-Fi адаптер не найден.|Kein WLAN-Adapter gefunden.|No hay adaptador Wi-Fi.|لم يتم العثور على بطاقة واي فاي.
+Bakılıyor...|Checking...|Проверка...|Prüfe...|Comprobando...|جارٍ الفحص...
+Intel AX200 için yeni sürüm yayınlamayı bıraktı; bu son sürüm.|Intel stopped AX200 releases; this is the last one.|Intel прекратил выпуски для AX200; это последняя.|Intel liefert für AX200 nichts Neues; dies ist die letzte.|Intel ya no publica para AX200; es la última.|أوقفت Intel إصدارات AX200 وهذا آخرها.
+Intel'in sayfasından şimdi okundu.|Just read from Intel's page.|Прочитано со страницы Intel.|Gerade von Intels Seite gelesen.|Leído ahora de la web de Intel.|قُرئ الآن من صفحة Intel.
+Sayfa okunamadı; programdaki Aralık 2026 bilgisi. Linkten kontrol et.|Page unreadable; built-in data from Dec 2026. Check the link.|Страница недоступна; данные за дек. 2026.|Seite nicht lesbar; Stand Dez. 2026.|No se pudo leer; datos de dic. 2026.|تعذرت القراءة؛ بيانات ديسمبر 2026.
+Kurulu sürücü: |Installed driver: |Установлен драйвер: |Installierter Treiber: |Controlador instalado: |التعريف المثبت: 
+. Bu kart için güncel sürüm bilgim yok, aşağıdaki sayfalardan bak.|. No version data for this adapter; check the links.|. Нет данных о версии; см. ссылки.|. Keine Versionsdaten; siehe Links.|. Sin datos de versión; mira los enlaces.|. لا توجد بيانات إصدار؛ راجع الروابط.
+Sürüm numarası okunamadı. Resmi son sürüm: |Version unreadable. Latest official: |Версия не читается. Последняя: |Version nicht lesbar. Neueste: |Versión ilegible. Última: |تعذر قراءة الإصدار. الأحدث: 
+GÜNCELLEME VAR. Kurulu: |UPDATE AVAILABLE. Installed: |ЕСТЬ ОБНОВЛЕНИЕ. Установлено: |UPDATE VERFÜGBAR. Installiert: |HAY ACTUALIZACIÓN. Instalado: |يوجد تحديث. المثبت: 
+, resmi sürüm: |, official: |, официальная: |, offiziell: |, oficial: |، الرسمي: 
+Sürüm uyuşuyor, güncel: |Up to date: |Актуальная версия: |Aktuell: |Al día: |محدّث: 
+Kurulu sürüm (|Installed version (|Установленная версия (|Installierte Version (|La versión instalada (|الإصدار المثبت (
+) bildiğim resmi sürümden (|) is newer than the known official (|) новее известной (|) ist neuer als die bekannte (|) es más nueva que la oficial (|) أحدث من الرسمي (
+) yeni; modlu sürücü de olabilir. |); it may be a modded driver. |); возможно, модифицированный драйвер. |); evtl. ein Mod-Treiber. |); quizá sea un controlador modificado. |)؛ قد يكون تعريفاً معدلاً. 
+ Modlu (Killer) sürücü kurduysan numarası resmi sürümden farklı olabilir; çalışıyorsa acelesi yok.| A modded (Killer) driver may use other numbers; no rush if it works.| У модифицированного (Killer) драйвера номера могут отличаться.| Mod-Treiber (Killer) haben evtl. andere Nummern.| Un controlador modificado (Killer) puede usar otra numeración.| قد تختلف أرقام التعريف المعدل (Killer).
+Intel sürücü sayfası|Intel driver page|Страница драйвера Intel|Intel-Treiberseite|Página de Intel|صفحة تعريف Intel
+Intel otomatik bulucu|Intel auto detect|Автоопределение Intel|Intel-Assistent|Detector de Intel|كاشف Intel التلقائي
+Microsoft Update Kataloğu|Microsoft Update Catalog|Каталог Microsoft Update|Microsoft Update-Katalog|Catálogo de Microsoft Update|فهرس Microsoft Update
+Aygıt bilgisi|Device information|Сведения об устройстве|Geräteinformationen|Información del dispositivo|معلومات العتاد
+Kart: |Adapter: |Адаптер: |Adapter: |Adaptador: |البطاقة: 
+Durum: |Status: |Состояние: |Status: |Estado: |الحالة: 
+Açık, bağlı değil|On, not connected|Включён, не подключён|Ein, nicht verbunden|Encendido, sin conexión|مفعلة وغير متصلة
+Üretici: |Manufacturer: |Производитель: |Hersteller: |Fabricante: |الشركة: 
+Sürücü: |Driver: |Драйвер: |Treiber: |Controlador: |التعريف: 
+INF dosyası: |INF file: |INF-файл: |INF-Datei: |Archivo INF: |ملف INF: 
+MAC adresi: |MAC address: |MAC-адрес: |MAC-Adresse: |Dirección MAC: |عنوان MAC: 
+Donanım kimliği: |Hardware ID: |ИД оборудования: |Hardware-ID: |ID de hardware: |معرّف العتاد: 
+Aygıt işlemleri|Device actions|Действия|Geräteaktionen|Acciones|إجراءات
+Güncelle, geri al veya kaldır|Update, roll back or uninstall|Обновить, откатить, удалить|Aktualisieren/Zurücksetzen/Entfernen|Actualizar, revertir o quitar|تحديث أو تراجع أو إزالة
+Kartı aç|Enable adapter|Включить адаптер|Adapter aktivieren|Activar adaptador|تفعيل البطاقة
+Kartı kapat|Disable adapter|Отключить адаптер|Adapter deaktivieren|Desactivar adaptador|تعطيل البطاقة
+Kartı yeniden başlat|Restart adapter|Перезапустить|Adapter neu starten|Reiniciar adaptador|إعادة تشغيل البطاقة
+Donanımı yeniden tara|Rescan hardware|Обновить конфигурацию|Hardware neu suchen|Buscar hardware|إعادة فحص العتاد
+Aygıt Yöneticisi|Device Manager|Диспетчер устройств|Geräte-Manager|Administrador de dispositivos|إدارة الأجهزة
+Güncelleme ve kaldırma Windows'un kendi penceresinde yapılır (Sürücü sekmesi).|Update and uninstall happen in the Windows dialog (Driver tab).|Обновление и удаление — в окне Windows (вкладка «Драйвер»).|Im Windows-Dialog (Reiter Treiber).|Se hace en el diálogo de Windows (Controlador).|يتم ذلك في نافذة Windows (تبويب التعريف).
+Ağ bileşenleri (aç / kapat)|Network components (on / off)|Сетевые компоненты|Netzwerkkomponenten|Componentes de red|مكونات الشبكة
+Güç yönetimi|Power management|Управление питанием|Energieverwaltung|Administración de energía|إدارة الطاقة
+Bu kart güç yönetimi bilgisi vermiyor.|This adapter reports no power management.|Адаптер не сообщает об управлении питанием.|Keine Energiedaten vom Adapter.|El adaptador no informa de energía.|لا توجد معلومات طاقة.
+Kartın yetenekleri (Windows'un bildirdiği)|Capabilities (reported by Windows)|Возможности (по данным Windows)|Fähigkeiten (laut Windows)|Capacidades (según Windows)|القدرات (حسب Windows)
+Üçüncü parti bir bileşen. Neye ait olduğunu bilmiyorsan dokunma.|Third-party component. Leave it if unsure.|Сторонний компонент. Не трогайте, если не уверены.|Fremdkomponente. Im Zweifel nicht ändern.|Componente de terceros. No lo toques si dudas.|مكون خارجي. لا تغيره إن لم تعرفه.
+Güç tasarrufu için bilgisayar kartı kapatabilsin|Allow PC to turn off adapter to save power|Отключать для экономии энергии|PC darf Adapter zum Sparen abschalten|Permitir apagar para ahorrar energía|السماح بإيقاف البطاقة لتوفير الطاقة
+Bağlantı kopunca kart uyusun|Sleep when disconnected|Спать при отключении|Bei Trennung schlafen|Dormir al desconectar|النوم عند انقطاع الاتصال
+Sihirli paketle bilgisayarı uyandır|Wake on magic packet|Пробуждать magic-пакетом|Per Magic Packet wecken|Activar con paquete mágico|الإيقاظ بالحزمة السحرية
+Belirli ağ paketiyle uyandır|Wake on pattern|Пробуждать по шаблону|Bei Muster wecken|Activar por patrón|الإيقاظ بنمط
+Boştayken kartı askıya al|Selective suspend|Приостанавливать при простое|Im Leerlauf anhalten|Suspender en reposo|تعليق عند الخمول
+Uykuda ARP yanıtını kart versin|ARP offload in sleep|ARP во сне|ARP im Schlaf|ARP en reposo|الرد على ARP أثناء النوم
+Uykuda IPv6 komşu yanıtını kart versin|IPv6 NS offload in sleep|IPv6 NS во сне|IPv6 NS im Schlaf|IPv6 NS en reposo|رد IPv6 أثناء النوم
+Uykuda Wi-Fi anahtarını kart yenilesin|Rekey in sleep|Обновлять ключ во сне|Schlüssel im Schlaf erneuern|Renovar clave en reposo|تجديد المفتاح أثناء النوم
+Paketleri biriktirip işlemciyi az uyandır|Packet coalescing|Объединять пакеты|Pakete bündeln|Agrupar paquetes|تجميع الحزم
+desteklenmiyor|not supported|не поддерживается|nicht unterstützt|no compatible|غير مدعوم
+Bu PC'nin adresi: |This PC's address: |Адрес этого ПК: |Adresse dieses PCs: |Dirección de este PC: |عنوان هذا الجهاز: 
+Cihazlara |To devices |К устройствам |Zu Geräten |A dispositivos |إلى الأجهزة 
+/sn, cihazlardan |/s, from devices |/с, от устройств |/s, von Geräten |/s, desde dispositivos |/ث، من الأجهزة 
+Ağ açıldı (bant: |Hotspot started (band: |Сеть включена (диапазон: |Hotspot gestartet (Band: |Red activada (banda: |تم تشغيل الشبكة (النطاق: 
+Ağ açıldı (yedek yöntem). Pencereyi kapatma, ağ da kapanır.|Hotspot started (fallback). Keep this window open.|Сеть включена (запасной способ). Не закрывайте окно.|Hotspot gestartet (Ersatz). Fenster offen lassen.|Red activada (alternativa). No cierres la ventana.|تم التشغيل (طريقة بديلة). لا تغلق النافذة.
+Ağ açıldı (profil: |Hotspot started (profile: |Сеть включена (профиль: |Hotspot gestartet (Profil: |Red activada (perfil: |تم تشغيل الشبكة (الملف: 
+, bant: |, band: |, диапазон: |, Band: |, banda: |، النطاق: 
+Ağ kapatıldı.|Hotspot stopped.|Сеть выключена.|Hotspot gestoppt.|Red desactivada.|تم إيقاف الشبكة.
+Açılıyor...|Starting...|Включение...|Startet...|Activando...|جارٍ التشغيل...
+Kapatılıyor...|Stopping...|Выключение...|Stoppt...|Apagando...|جارٍ الإيقاف...
+Ağ adı boş olamaz.|Network name is required.|Введите имя сети.|Netzwerkname fehlt.|Falta el nombre de red.|اسم الشبكة مطلوب.
+Şifre en az 8 karakter olmalı.|Password needs at least 8 characters.|Пароль не короче 8 символов.|Passwort mindestens 8 Zeichen.|La contraseña necesita 8 caracteres.|كلمة المرور 8 أحرف على الأقل.
+Ağ açılamadı. Ayrıntı Kayıt sayfasında.|Could not start. See the Log page.|Не удалось включить. См. Журнал.|Start fehlgeschlagen. Siehe Protokoll.|No se pudo activar. Ver Registro.|تعذر التشغيل. راجع السجل.
+Önce ağı kapat.|Stop the hotspot first.|Сначала выключите сеть.|Erst den Hotspot stoppen.|Primero apaga la red.|أوقف الشبكة أولاً.
+Ayarlar uygulandı, kart yeniden başlatıldı.|Settings applied, adapter restarted.|Настройки применены, адаптер перезапущен.|Angewendet, Adapter neu gestartet.|Ajustes aplicados, adaptador reiniciado.|تم التطبيق وإعادة تشغيل البطاقة.
+Değişiklik yok.|Nothing changed.|Изменений нет.|Keine Änderungen.|Sin cambios.|لا توجد تغييرات.
+Tamam.|Done.|Готово.|Fertig.|Hecho.|تم.
+Engellendi: |Blocked: |Заблокирован: |Gesperrt: |Bloqueado: |تم الحظر: 
+Engellenecek: |Will block: |Будет заблокирован: |Wird gesperrt: |Se bloqueará: |سيتم حظر: 
+Engel kaldırıldı: |Unblocked: |Разблокирован: |Entsperrt: |Desbloqueado: |ألغي الحظر: 
+Listeden cihaz seç ve bir isim yaz.|Select a device and type a name.|Выберите устройство и введите имя.|Gerät wählen und Namen eingeben.|Elige un dispositivo y escribe un nombre.|اختر جهازاً واكتب اسماً.
+Bütün kart ayarları sürücünün varsayılanına dönecek. Wi-Fi kısa süre kopar. Devam edilsin mi?|All adapter settings will return to driver defaults. Wi-Fi drops briefly. Continue?|Все настройки вернутся к заводским. Wi-Fi ненадолго отключится. Продолжить?|Alle Einstellungen werden zurückgesetzt. WLAN trennt kurz. Fortfahren?|Todo volverá a valores predeterminados. El Wi-Fi se cortará un momento. ¿Seguir?|ستعود كل الإعدادات للافتراضي وينقطع الواي فاي قليلاً. متابعة؟
+Durum: Bağlı|Status: Connected|Состояние: подключено|Status: Verbunden|Estado: Conectado|الحالة: متصل
+IPv4. Kapatırsan internet ve erişim noktası çalışmaz.|IPv4. Turning it off breaks internet and hotspot.|IPv4. Без него не будет интернета и раздачи.|IPv4. Ohne geht weder Internet noch Hotspot.|IPv4. Sin él no hay internet ni punto de acceso.|IPv4. إيقافه يعطل الإنترنت ونقطة الوصول.
+Ağdaki paylaşımlı klasörlere ve yazıcılara bağlanma.|Access shared folders and printers.|Доступ к общим папкам и принтерам.|Zugriff auf Freigaben und Drucker.|Acceso a carpetas e impresoras compartidas.|الوصول إلى المجلدات والطابعات المشتركة.
+Bu PC'deki dosya ve yazıcıları paylaşma.|Share this PC's files and printers.|Общий доступ к файлам и принтерам этого ПК.|Dateien und Drucker dieses PCs freigeben.|Compartir archivos e impresoras de este PC.|مشاركة ملفات وطابعات هذا الجهاز.
+Ağ trafiğine öncelik verme (QoS).|Traffic priority (QoS).|Приоритет трафика (QoS).|Datenpriorität (QoS).|Prioridad de tráfico (QoS).|أولوية حركة الشبكة (QoS).
+Ağ haritası için keşif (istek gönderen).|Network map discovery (sender).|Обнаружение для карты сети (запрос).|Netzwerkkarte: Erkennung (Anfrage).|Detección del mapa de red (emisor).|اكتشاف خريطة الشبكة (المرسل).
+Ağ haritası için keşif (yanıt veren).|Network map discovery (responder).|Обнаружение для карты сети (ответ).|Netzwerkkarte: Erkennung (Antwort).|Detección del mapa de red (respuesta).|اكتشاف خريطة الشبكة (المستجيب).
+Komşu ağ cihazlarını tanıma.|Detect neighbouring network devices.|Поиск соседних сетевых устройств.|Nachbargeräte erkennen.|Detectar equipos vecinos.|التعرف على الأجهزة المجاورة.
+Birden fazla kartı birleştirme protokolü.|Adapter teaming protocol.|Объединение адаптеров.|Adapter-Bündelung.|Agrupación de adaptadores.|بروتوكول دمج البطاقات.

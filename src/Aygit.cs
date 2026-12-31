@@ -94,7 +94,7 @@ static class Aygit
         try { Process.Start(dosya, arg); } catch (Exception ex) { MessageBox.Show("Açılamadı: " + ex.Message); }
     }
 
-    static bool Onay(string soru) { return MessageBox.Show(soru, "Erişim Noktası", MessageBoxButton.YesNo) == MessageBoxResult.Yes; }
+    static bool Onay(string soru) { return MessageBox.Show(Dil.C(soru), "Erişim Noktası", MessageBoxButton.YesNo) == MessageBoxResult.Yes; }
 
     // degistir(komut): komutu calistirip sayfayi yeniler
     public static void Ciz(Panel p, Bilgi x, Action<string> degistir)

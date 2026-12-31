@@ -2,7 +2,7 @@
 
 ![Derle](https://github.com/Thelegendaryking/ax-direct-wifi/actions/workflows/derle.yml/badge.svg)
 
-İnternet bağlantısı olmadan Windows'ta Wi-Fi ağı açan küçük bir program. Arayüz Türkçedir.
+İnternet bağlantısı olmadan Windows'ta Wi-Fi ağı açan küçük bir program. Arayüz 6 dildedir: Türkçe, English, Русский, Deutsch, Español, العربية.
 
 *A small Windows app that opens a Wi-Fi hotspot without an internet connection. Turkish UI.*
 
@@ -171,6 +171,7 @@ Program kartta ne varsa listeler; aşağıdakilerin Türkçe adı ve açıklamas
 |---|---|
 | `src/App.cs` | Ağ açma, cihazlar, arayüz mantığı |
 | `src/Ui.xaml` | Arayüz tasarımı |
+| `src/Dil.cs`, `src/dil.txt` | Dil seçimi ve çeviriler |
 | `src/Ozellikler.cs` | Kart ayarlarının Türkçe karşılıkları |
 | `src/Surucu.cs` | Sürücü sürümü kontrolü |
 | `src/Aygit.cs` | Aygıt sayfası |

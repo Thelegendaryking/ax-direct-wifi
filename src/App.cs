@@ -43,6 +43,7 @@ public class Kayitli
     public string ad = "ErisimNoktasi";
     public string sifre = "";
     public string bant = "Otomatik";
+    public string dil = "tr";
     public string guvenlik = "wpa2";    // wpa2 | gecis | wpa3 | acik
     public bool izinAcildi;
     public bool otoAc = false;
@@ -609,6 +610,7 @@ class Uygulama
         };
 
         w.SourceInitialized += (o, e) => KoyuBaslik();
+        DilKur();
         w.Loaded += async (o, e) =>
         {
             QrCiz(); SanalDurum(); HalkaCiz(false);
@@ -1035,7 +1037,7 @@ class Uygulama
         var liste = kartTum.Where(a => ara.Length == 0 ||
             (a.TrAd + " " + a.Ad + " " + a.Aciklama).IndexOf(ara, StringComparison.CurrentCultureIgnoreCase) >= 0).ToList();
         string grup = null;
-        foreach (var a in liste) { a.GrupGorunur = a.Grup != grup ? Visibility.Visible : Visibility.Collapsed; grup = a.Grup; }
+        foreach (var a in liste) { a.GrupGorunur = a.Grup != grup ? Visibility.Visible : Visibility.Collapsed; grup = a.Grup; a.Grup = Dil.C(a.Grup); }
         B<ItemsControl>("ayarlar").ItemsSource = liste;
     }
 
@@ -1067,7 +1069,7 @@ class Uygulama
         var degisen = kartTum.Where(a => a.Yeni != a.Eski).ToList();
         if (sifirla)
         {
-            if (MessageBox.Show("Bütün kart ayarları sürücünün varsayılanına dönecek. Wi-Fi kısa süre kopar. Devam edilsin mi?",
+            if (MessageBox.Show(Dil.C("Bütün kart ayarları sürücünün varsayılanına dönecek. Wi-Fi kısa süre kopar. Devam edilsin mi?"),
                 "Erişim Noktası", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
         }
         else if (degisen.Count == 0) { Yaz("Değişiklik yok."); return; }
@@ -1136,6 +1138,30 @@ class Uygulama
             System.Diagnostics.Process.Start("explorer.exe", "\"" + adres + "\"");
         }
         catch (Exception ex) { Yaz("Link açılamadı: " + ex.Message); }
+    }
+
+    void DilKur()
+    {
+        var cb = B<ComboBox>("cbDil");
+        foreach (var a in Dil.Adlar) cb.Items.Add(a);
+#if DEMO
+        ayar.dil = Environment.GetEnvironmentVariable("NOKTA_DIL") ?? ayar.dil;
+#endif
+        var saat = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+        saat.Tick += (o, e) => Dil.Gez(w);
+        Action sec = () =>
+        {
+            Dil.Secili = Math.Max(0, cb.SelectedIndex);
+            ayar.dil = Dil.Kodlar[Dil.Secili];
+            Ozellik.Turkce = Dil.Secili == 0;
+            w.FlowDirection = ayar.dil == "ar" ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            B<Image>("imgQr").FlowDirection = FlowDirection.LeftToRight;
+            Dil.Gez(w);
+        };
+        cb.SelectedIndex = Math.Max(0, Array.IndexOf(Dil.Kodlar, ayar.dil));
+        sec();
+        cb.SelectionChanged += (o, e) => { sec(); Kaydet(); if (B<FrameworkElement>("sKart").Visibility == Visibility.Visible) KartOku(); };
+        saat.Start();
     }
 
     async Task SurucuBak()

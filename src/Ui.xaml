@@ -272,6 +272,7 @@
     <Border DockPanel.Dock="Top" Height="62" BorderBrush="{StaticResource Cizgi}" BorderThickness="0,0,0,1">
       <DockPanel Margin="26,0">
         <TextBlock DockPanel.Dock="Left" Text="Erişim Noktası" FontFamily="{StaticResource Gosterge}" FontSize="23" VerticalAlignment="Center" Margin="0,0,46,0"/>
+        <ComboBox x:Name="cbDil" DockPanel.Dock="Right" Width="112" Margin="18,0,0,0" VerticalAlignment="Center"/>
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
           <Ellipse x:Name="isik" Width="9" Height="9" Fill="#48529A" VerticalAlignment="Center" Margin="0,0,9,0"/>
           <TextBlock x:Name="lblKisa" Text="Kapalı" FontFamily="{StaticResource Gosterge}" FontSize="15"/>

@@ -230,9 +230,11 @@ public static class Ozellik
         return new Bilgi { Grup = grup, Ad = h.Ad, Aciklama = "Bu karta özel bir ayar, açıklaması bende yok. Ne olduğunu bilmiyorsan değiştirme." };
     }
 
+    public static bool Turkce = true;
+
     public static string DegerCevir(string s)
     {
-        if (string.IsNullOrEmpty(s)) return s;
+        if (!Turkce || string.IsNullOrEmpty(s)) return s;
         string[,] c = {
             {"Closest ?Processor Static", "En yakın çekirdek, sabit"}, {"Closest ?Processor", "En yakın çekirdek"},
             {"NUMAScaling Dynamic", "NUMA dağıtımı, değişken"}, {"NUMAScaling Static", "NUMA dağıtımı, sabit"},
@@ -258,7 +260,7 @@ public static class Ozellik
         foreach (var h in ham)
         {
             Bilgi b = Bul(h);
-            var a = new Ayar { Ad = h.Ad, Anahtar = h.Anahtar, TrAd = b.Ad, Aciklama = b.Aciklama, Grup = Gruplar[b.Grup], Degerler = new List<Secenek>(), Eski = h.Secili ?? "", Deger = h.Secili ?? "" };
+            var a = new Ayar { Ad = h.Ad, Anahtar = h.Anahtar, TrAd = Turkce ? b.Ad : h.Ad, Aciklama = Turkce ? b.Aciklama : "", Grup = Gruplar[b.Grup], Degerler = new List<Secenek>(), Eski = h.Secili ?? "", Deger = h.Secili ?? "" };
             foreach (var d in h.Degerler ?? new List<string>())
                 if (d != null) a.Degerler.Add(new Secenek { Ham = d, Tr = DegerCevir(d) });
             a.Secili = a.Degerler.Find(x => x.Ham == a.Eski);
